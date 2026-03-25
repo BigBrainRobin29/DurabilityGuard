@@ -14,6 +14,10 @@ stonecutter tasks {
 stonecutter parameters {
     swaps["mod_version"] = "\"" + property("mod.version") + "\";"
     swaps["minecraft"] = "\"" + node.metadata.version + "\";"
+    replacements.string {
+        direction = eval(current.version, ">=1.20.3")
+        replace("SystemToastIds", "SystemToastId")
+    }
     constants["release"] = property("mod.id") != "template"
     dependencies["fapi"] = node.project.property("deps.fabric_api") as String
 }

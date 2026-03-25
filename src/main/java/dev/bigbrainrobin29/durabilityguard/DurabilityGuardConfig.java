@@ -6,9 +6,9 @@ import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +17,7 @@ import static dev.bigbrainrobin29.durabilityguard.DurabilityGuard.MOD_ID;
 
 public class DurabilityGuardConfig {
     public static ConfigClassHandler<DurabilityGuardConfig> HANDLER = ConfigClassHandler.createBuilder(DurabilityGuardConfig.class)
-            .id(Identifier.of(MOD_ID, "config"))
+            .id(ResourceLocation.tryBuild(MOD_ID, "config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
                     .setPath(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json"))
                     .build())
@@ -38,15 +38,15 @@ public class DurabilityGuardConfig {
 
     public static Screen getScreen(Screen parent) {
         return YetAnotherConfigLib.createBuilder()
-                .title(Text.literal("Durability Guard"))
+                .title(Component.literal("Durability Guard"))
                 .save(HANDLER::save)
                 .category(
                         ConfigCategory.createBuilder()
-                                .name(Text.literal("General"))
+                                .name(Component.literal("General"))
                                 .option(
                                         Option.<Integer>createBuilder()
-                                                .name(Text.literal("Minimum Percentage"))
-                                                .description(OptionDescription.of(Text.literal("The mod will stop you from mining if the durability percentage is lower than this.")))
+                                                .name(Component.literal("Minimum Percentage"))
+                                                .description(OptionDescription.of(Component.literal("The mod will stop you from mining if the durability percentage is lower than this.")))
                                                 .binding(
                                                         10,
                                                         () -> minPercentage,
@@ -54,14 +54,14 @@ public class DurabilityGuardConfig {
                                                 )
                                                 .controller((opt) -> IntegerSliderControllerBuilder.create(opt)
                                                         .range(0, 100)
-                                                        .formatValue((value -> Text.literal(value.toString() + "%")))
+                                                        .formatValue((value -> Component.literal(value.toString() + "%")))
                                                         .step(1))
                                                 .build()
                                 )
                                 .option(
                                         Option.<Integer>createBuilder()
-                                                .name(Text.literal("Minimum Durability"))
-                                                .description(OptionDescription.of(Text.literal("The mod will stop you from mining if the tool's durability is lower than this.")))
+                                                .name(Component.literal("Minimum Durability"))
+                                                .description(OptionDescription.of(Component.literal("The mod will stop you from mining if the tool's durability is lower than this.")))
                                                 .binding(
                                                         30,
                                                         () -> minDurability,
@@ -72,8 +72,8 @@ public class DurabilityGuardConfig {
                                 )
                                 .option(
                                         Option.<Boolean>createBuilder()
-                                                .name(Text.literal("Active"))
-                                                .description(OptionDescription.of(Text.literal("Determines if the mod should be active.")))
+                                                .name(Component.literal("Active"))
+                                                .description(OptionDescription.of(Component.literal("Determines if the mod should be active.")))
                                                 .binding(
                                                         true,
                                                         () -> active,
@@ -85,21 +85,21 @@ public class DurabilityGuardConfig {
                                 )
                                 .option(
                                         Option.<LimitType>createBuilder()
-                                                .name(Text.literal("Limit type"))
+                                                .name(Component.literal("Limit type"))
                                                 .binding(
                                                         LimitType.PERCENTAGE,
                                                         () -> limitType,
                                                         (newVal) -> limitType = newVal
                                                 )
-                                                .description(OptionDescription.of(Text.literal("Percentage: The limit scales with the maximum durability of the tool\n\nNumber: The limit is a fixed number\n\nBoth: If the durability reaches one of the other limits, the mod will stop you")))
+                                                .description(OptionDescription.of(Component.literal("Percentage: The limit scales with the maximum durability of the tool\n\nNumber: The limit is a fixed number\n\nBoth: If the durability reaches one of the other limits, the mod will stop you")))
                                                 .controller((opt) -> EnumControllerBuilder.create(opt)
                                                         .enumClass(LimitType.class))
                                                 .build()
                                 )
                                 .option(
                                         Option.<Boolean>createBuilder()
-                                                .name(Text.literal("Use ignored items as whitelist"))
-                                                .description(OptionDescription.of(Text.literal("Determines if the mod should ignore everything but the items listed in ignored tools.")))
+                                                .name(Component.literal("Use ignored items as whitelist"))
+                                                .description(OptionDescription.of(Component.literal("Determines if the mod should ignore everything but the items listed in ignored tools.")))
                                                 .binding(
                                                         false,
                                                         () -> useIgnoredAsWhitelist,
@@ -110,14 +110,14 @@ public class DurabilityGuardConfig {
                                 )
                                 .option(
                                         ListOption.<String>createBuilder()
-                                                .name(Text.literal("Ignored items"))
+                                                .name(Component.literal("Ignored items"))
                                                 .binding(
                                                         new ArrayList<>(),
                                                         () -> ignoredItems,
                                                         (newV) -> ignoredItems = newV
                                                 )
                                                 .controller(StringControllerBuilder::create)
-                                                .description(OptionDescription.of(Text.literal("The mod will ignore these items.")))
+                                                .description(OptionDescription.of(Component.literal("The mod will ignore these items.")))
                                                 .initial("minecraft:")
                                                 .build()
                                 )
@@ -132,11 +132,11 @@ public class DurabilityGuardConfig {
 
 
         @Override
-        public Text getDisplayName() {
+        public Component getDisplayName() {
             return switch (this) {
-                case PERCENTAGE -> Text.literal("Percentage");
-                case BOTH -> Text.literal("Both");
-                case NUMBER -> Text.literal("Number");
+                case PERCENTAGE -> Component.literal("Percentage");
+                case BOTH -> Component.literal("Both");
+                case NUMBER -> Component.literal("Number");
             };
         }
     }

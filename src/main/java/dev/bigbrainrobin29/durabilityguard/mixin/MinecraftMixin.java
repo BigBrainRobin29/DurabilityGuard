@@ -1,14 +1,17 @@
 package dev.bigbrainrobin29.durabilityguard.mixin;
 
 import dev.bigbrainrobin29.durabilityguard.DurabilityGuardConfig;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.toast.SystemToast;
-import net.minecraft.client.toast.ToastManager;
-import net.minecraft.registry.Registries;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.hit.HitResult;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.SystemToast;
+//? if >= 1.21.2
+import net.minecraft.client.gui.components.toasts.ToastManager;
+//? if < 1.21.2
+/*import net.minecraft.client.gui.components.toasts.ToastComponent;*/
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,51 +23,51 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.regex.Pattern;
 
-@Mixin(MinecraftClient.class)
+@Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
-    @Shadow @Nullable public ClientPlayerEntity player;
+    @Shadow @Nullable public LocalPlayer player;
     @Unique
     //? >= 1.21 {
-    SystemToast.Type systemToastId = new SystemToast.Type(500);
+    SystemToast.SystemToastId systemToastId = new SystemToast.SystemToastId(500);
     //?} else {
-    /*SystemToast.Type systemToastId = SystemToast.Type.PERIODIC_NOTIFICATION;
+    /*SystemToast.SystemToastId systemToastId = SystemToast.SystemToastId.PERIODIC_NOTIFICATION;
     *///?}
 
-    @Shadow @Nullable public HitResult crosshairTarget;
+    @Shadow @Nullable public HitResult hitResult;
 
 
-    @Shadow public abstract ToastManager getToastManager();
+    @Shadow public abstract /*? if >= 1.21.2 {*/ToastManager getToastManager()/*?} else {*/ /*ToastComponent getToasts()*//*?}*/;
 
 
-    @Inject(method = "doAttack", at = @At(value = "HEAD"), cancellable = true)
+    @Inject(method = "startAttack", at = @At(value = "HEAD"), cancellable = true)
     void check(CallbackInfoReturnable<Boolean> cir) {
         checkDamage(() -> cir.setReturnValue(false));
     }
 
-    @Inject(method = "handleBlockBreaking", at = @At(value = "HEAD"), cancellable = true)
+    @Inject(method = "continueAttack", at = @At(value = "HEAD"), cancellable = true)
     void check(boolean bl, CallbackInfo ci) {
-        if (bl && this.crosshairTarget != null && this.crosshairTarget.getType() == HitResult.Type.BLOCK) {
+        if (bl && this.hitResult != null && this.hitResult.getType() == HitResult.Type.BLOCK) {
             checkDamage(ci::cancel);
         }
     }
 
-    @Inject(method = "doItemUse", at = @At(value = "HEAD"), cancellable = true)
+    @Inject(method = "startUseItem", at = @At(value = "HEAD"), cancellable = true)
     void check(CallbackInfo ci) {
         checkDamage(ci::cancel);
     }
 
     @Unique
     void checkDamage(Runnable cancel) {
-        if (!player.getMainHandStack().isEmpty()) {
-            boolean damageable = player.getMainHandStack().isDamageable();
-            boolean shouldStop = damageable && !player/*? >= 1.21 {*/.isInCreativeMode()/*?} else {*//*.isCreative()*//*?}*/ && DurabilityGuardConfig.active && !isIgnored() &&
+        if (!player.getMainHandItem().isEmpty()) {
+            boolean damageable = player.getMainHandItem().isDamageableItem();
+            boolean shouldStop = damageable && !player/*? >= 1.21 {*/.hasInfiniteMaterials()/*?} else {*//*.isCreative()*//*?}*/ && DurabilityGuardConfig.active && !isIgnored() &&
                 switch (DurabilityGuardConfig.limitType) {
-                    case PERCENTAGE -> (float)(player.getMainHandStack().getMaxDamage() - (player.getMainHandStack().getDamage() + 1)) / (float)player.getMainHandStack().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage;
-                    case NUMBER -> player.getMainHandStack().getMaxDamage() - (player.getMainHandStack().getDamage() + 1) < DurabilityGuardConfig.minDurability;
-                    case BOTH -> (float)(player.getMainHandStack().getMaxDamage() - (player.getMainHandStack().getDamage() + 1)) / (float)player.getMainHandStack().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage || player.getMainHandStack().getMaxDamage() - (player.getMainHandStack().getDamage() + 1) < DurabilityGuardConfig.minDurability;
+                    case PERCENTAGE -> (float)(player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1)) / (float)player.getMainHandItem().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage;
+                    case NUMBER -> player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1) < DurabilityGuardConfig.minDurability;
+                    case BOTH -> (float)(player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1)) / (float)player.getMainHandItem().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage || player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1) < DurabilityGuardConfig.minDurability;
                 };
             if (shouldStop) {
-                SystemToast.show(this.getToastManager(), systemToastId, Text.literal("Durability Guard"), Text.literal("Your tool has low durability!").formatted(Formatting.RED));
+                SystemToast.addOrUpdate(this./*? if >= 1.21.2 {*/getToastManager/*?} else {*//*getToasts*//*?}*/(), systemToastId, Component.literal("Durability Guard"), Component.literal("Your tool has low durability!").withStyle(ChatFormatting.RED));
                 cancel.run();
             }
         }
@@ -74,7 +77,7 @@ public abstract class MinecraftMixin {
     private boolean isIgnored() {
         boolean isIgnored = false;
 
-        String id = Registries.ITEM.getId(player.getMainHandStack().getItem()).toString();
+        String id = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).toString();
 
         if (DurabilityGuardConfig.ignoredItems.contains(id)) {
             isIgnored = true;
