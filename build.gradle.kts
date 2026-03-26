@@ -2,11 +2,16 @@ plugins {
     `maven-publish`
     id("fabric-loom")
     id("me.modmuss50.mod-publish-plugin") version "0.8.4"
+    id("dev.kikugie.stonecutter") version "0.9.1-beta.2"
+    base
 }
 
 version = "${property("mod.version")}+${stonecutter.current.version}"
 group = property("mod.group") as String
-base.archivesName = property("mod.id") as String
+
+base {
+    archivesName = property("mod.id") as String
+}
 
 repositories {
     /**
@@ -37,11 +42,14 @@ dependencies {
     }
 
     minecraft("com.mojang:minecraft:${stonecutter.current.version}")
-    mappings(loom.officialMojangMappings())
+
+    if (stonecutter.eval(stonecutter.current.version, "<26.1")) {
+        mappings(loom.officialMojangMappings())
+    }
 
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
 
-    if (stonecutter.eval(stonecutter.current.version, "1.19.4")) {
+    if (stonecutter.eval(stonecutter.current.version, "<=1.20.3")) {
         modImplementation("maven.modrinth:1eAoo2KR:${property("deps.yacl")}")
     } else {
         modImplementation("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
