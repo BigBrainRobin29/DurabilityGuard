@@ -29,7 +29,9 @@ You can open the in-game configuration menu by running the `/durabilityguard` co
 
 | Minecraft Version | Status    |
 |-------------------|-----------|
-| 1.21.9            | Supported |
+| 26.1              | Supported |
+| 1.21.11           | Supported |
+| 1.21.9 - 1.21.10  | Supported |
 | 1.21.6 - 1.21.8   | Supported |
 | 1.21.5            | Supported |
 | 1.21.4            | Supported |
@@ -39,4 +41,4 @@ You can open the in-game configuration menu by running the `/durabilityguard` co
 | 1.20.4            | Supported |
 | 1.20 - 1.20.1     | Supported |
 
-<sub>This code is licensed under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed) license.<sub>
+<sub>This code is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed).<sub>

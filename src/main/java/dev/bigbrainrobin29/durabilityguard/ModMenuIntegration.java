@@ -1,3 +1,4 @@
+//? if fabric {
 package dev.bigbrainrobin29.durabilityguard;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
@@ -10,3 +11,4 @@ public class ModMenuIntegration implements ModMenuApi {
         return DurabilityGuardConfig::getScreen;
     }
 }
+//?}

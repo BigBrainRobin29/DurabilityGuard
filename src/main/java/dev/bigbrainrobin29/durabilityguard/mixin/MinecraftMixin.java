@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.toasts.SystemToast;
 //? if >= 1.21.2
 import net.minecraft.client.gui.components.toasts.ToastManager;
 //? if < 1.21.2
-/*import net.minecraft.client.gui.components.toasts.ToastComponent;*/
+//import net.minecraft.client.gui.components.toasts.ToastComponent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -28,9 +28,9 @@ public abstract class MinecraftMixin {
     @Shadow @Nullable public LocalPlayer player;
     @Unique
     //? >= 1.21 {
-    SystemToast.SystemToastId systemToastId = new SystemToast.SystemToastId(500);
+    SystemToast.SystemToastId durabilityGuard$systemToastId = new SystemToast.SystemToastId(500);
     //?} else {
-    /*SystemToast.SystemToastId systemToastId = SystemToast.SystemToastId.PERIODIC_NOTIFICATION;
+    /*SystemToast.SystemToastId durabilityGuard$systemToastId = SystemToast.SystemToastId.PERIODIC_NOTIFICATION;
     *///?}
 
     @Shadow @Nullable public HitResult hitResult;
@@ -41,40 +41,40 @@ public abstract class MinecraftMixin {
 
     @Inject(method = "startAttack", at = @At(value = "HEAD"), cancellable = true)
     void check(CallbackInfoReturnable<Boolean> cir) {
-        checkDamage(() -> cir.setReturnValue(false));
+        durabilityGuard$checkDamage(() -> cir.setReturnValue(false));
     }
 
     @Inject(method = "continueAttack", at = @At(value = "HEAD"), cancellable = true)
     void check(boolean bl, CallbackInfo ci) {
         if (bl && this.hitResult != null && this.hitResult.getType() == HitResult.Type.BLOCK) {
-            checkDamage(ci::cancel);
+            durabilityGuard$checkDamage(ci::cancel);
         }
     }
 
     @Inject(method = "startUseItem", at = @At(value = "HEAD"), cancellable = true)
     void check(CallbackInfo ci) {
-        checkDamage(ci::cancel);
+        durabilityGuard$checkDamage(ci::cancel);
     }
 
     @Unique
-    void checkDamage(Runnable cancel) {
+    void durabilityGuard$checkDamage(Runnable cancel) {
         if (!player.getMainHandItem().isEmpty()) {
             boolean damageable = player.getMainHandItem().isDamageableItem();
-            boolean shouldStop = damageable && !player/*? >= 1.21 {*/.hasInfiniteMaterials()/*?} else {*//*.isCreative()*//*?}*/ && DurabilityGuardConfig.active && !isIgnored() &&
+            boolean shouldStop = damageable && !player/*? >= 1.21 {*/.hasInfiniteMaterials()/*?} else {*//*.isCreative()*//*?}*/ && DurabilityGuardConfig.active && !durabilityGuard$isIgnored() &&
                 switch (DurabilityGuardConfig.limitType) {
                     case PERCENTAGE -> (float)(player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1)) / (float)player.getMainHandItem().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage;
                     case NUMBER -> player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1) < DurabilityGuardConfig.minDurability;
                     case BOTH -> (float)(player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1)) / (float)player.getMainHandItem().getMaxDamage() * 100f < DurabilityGuardConfig.minPercentage || player.getMainHandItem().getMaxDamage() - (player.getMainHandItem().getDamageValue() + 1) < DurabilityGuardConfig.minDurability;
                 };
             if (shouldStop) {
-                SystemToast.addOrUpdate(this./*? if >= 1.21.2 {*/getToastManager/*?} else {*//*getToasts*//*?}*/(), systemToastId, Component.literal("Durability Guard"), Component.literal("Your tool has low durability!").withStyle(ChatFormatting.RED));
+                SystemToast.addOrUpdate(this./*? if >= 1.21.2 {*/getToastManager/*?} else {*//*getToasts*//*?}*/(), durabilityGuard$systemToastId, Component.literal("Durability Guard"), Component.literal("Your tool has low durability!").withStyle(ChatFormatting.RED));
                 cancel.run();
             }
         }
     }
 
     @Unique
-    private boolean isIgnored() {
+    private boolean durabilityGuard$isIgnored() {
         boolean isIgnored = false;
 
         String id = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).toString();

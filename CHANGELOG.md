@@ -1,1 +1,1 @@
-This version adds support for Minecraft 1.21.9.
+- now supports NeoForge and 26.1
