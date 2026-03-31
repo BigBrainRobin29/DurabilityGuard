@@ -5,21 +5,19 @@ import dev.isxander.yacl3.api.controller.*;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
-import net.fabricmc.loader.api.FabricLoader;
+import dev.isxander.yacl3.platform.YACLPlatform;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static dev.bigbrainrobin29.durabilityguard.DurabilityGuard.MOD_ID;
-
 public class DurabilityGuardConfig {
     public static ConfigClassHandler<DurabilityGuardConfig> HANDLER = ConfigClassHandler.createBuilder(DurabilityGuardConfig.class)
-            .id(ResourceLocation.tryBuild(MOD_ID, "config"))
+            .id(Identifier.tryBuild("durability_guard", "config"))
             .serializer(config -> GsonConfigSerializerBuilder.create(config)
-                    .setPath(FabricLoader.getInstance().getConfigDir().resolve(MOD_ID + ".json"))
+                    .setPath(YACLPlatform.getConfigDir().resolve("durability-guard" + ".json"))
                     .build())
             .build();
 
