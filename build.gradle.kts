@@ -59,8 +59,7 @@ msPublishing {
         file = modstitch.finalJarTask.get().archiveFile
         displayName = "${modstitch.metadata.modName.get()} ${modstitch.metadata.modVersion.get()}"
         type = STABLE
-        dryRun = true
-        modLoaders.add(if (modstitch.isLoom) "fabric" else "neoforge")
+        dryRun = providers.gradleProperty("modrinth_token").orNull == null
 
         modrinth {
             accessToken = providers.gradleProperty("modrinth_token").orNull
