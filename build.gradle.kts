@@ -19,7 +19,7 @@ modstitch {
     metadata {
         modId = "durability_guard"
         modName = "Durability Guard"
-        modVersion = "2.4.0+${stonecutter.current.project}"
+        modVersion = "2.5.0+${stonecutter.current.project}"
         modDescription = "Stops you from mining if your tool has low durability."
         modLicense = "CC BY-NC-SA 4.0"
         modGroup = "dev.bigbrainrobin29"

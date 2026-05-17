@@ -30,6 +30,8 @@ public class DurabilityGuardConfig {
     @SerialEntry
     public static LimitType limitType = LimitType.PERCENTAGE;
     @SerialEntry
+    public static boolean ignoreUnenchanted = false;
+    @SerialEntry
     public static boolean useIgnoredAsWhitelist = false;
     @SerialEntry
     public static List<String> ignoredItems = new ArrayList<>();
@@ -92,6 +94,18 @@ public class DurabilityGuardConfig {
                                                 .description(OptionDescription.of(Component.literal("Percentage: The limit scales with the maximum durability of the tool\n\nNumber: The limit is a fixed number\n\nBoth: If the durability reaches one of the other limits, the mod will stop you")))
                                                 .controller((opt) -> EnumControllerBuilder.create(opt)
                                                         .enumClass(LimitType.class))
+                                                .build()
+                                )
+                                .option(
+                                        Option.<Boolean>createBuilder()
+                                                .name(Component.literal("Ignore unenchanted items"))
+                                                .description(OptionDescription.of(Component.literal("Determines if the mod should ignore unenchanted items.")))
+                                                .binding(
+                                                        false,
+                                                        () -> ignoreUnenchanted,
+                                                        newVal -> ignoreUnenchanted = newVal
+                                                )
+                                                .controller(TickBoxControllerBuilder::create)
                                                 .build()
                                 )
                                 .option(

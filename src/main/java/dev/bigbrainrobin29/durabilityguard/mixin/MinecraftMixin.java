@@ -91,6 +91,6 @@ public abstract class MinecraftMixin {
             }
         }
 
-        return DurabilityGuardConfig.useIgnoredAsWhitelist != isIgnored;
+        return DurabilityGuardConfig.useIgnoredAsWhitelist != isIgnored || (!player.getMainHandItem().isEnchanted() && DurabilityGuardConfig.ignoreUnenchanted);
     }
 }
