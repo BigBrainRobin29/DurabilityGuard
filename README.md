@@ -30,6 +30,7 @@ You can open the in-game configuration menu by running the `/durabilityguard` co
 
 | Minecraft Version | Status    |
 |-------------------|-----------|
+| 26.2              | Supported |
 | 26.1 - 26.1.2     | Supported |
 | 1.21.11           | Supported |
 | 1.21.9 - 1.21.10  | Supported |

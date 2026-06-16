@@ -1,1 +1,1 @@
-- added `Ignore unenchanted items` option
+- now supports 26.2
