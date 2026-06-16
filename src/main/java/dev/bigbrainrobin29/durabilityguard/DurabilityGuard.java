@@ -29,7 +29,7 @@ public class DurabilityGuard {
     }
 
     public static int openConfig(Minecraft client) {
-        client./*? if < 1.21.2 {*//*tell*//*?} else {*/ schedule /*?}*/ (() -> client.setScreen(DurabilityGuardConfig.getScreen(null)));
+        client./*? if < 1.21.2 {*//*tell*//*?} else {*/ schedule /*?}*/ (() -> client./*? >= 26.2 {*/gui./*?}*/setScreen(DurabilityGuardConfig.getScreen(null)));
         return 0;
     }
 
