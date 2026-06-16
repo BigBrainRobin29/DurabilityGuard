@@ -1,5 +1,5 @@
 //? if fabric {
-package dev.bigbrainrobin29.durabilityguard;
+package dev.orb1n.durabilityguard;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;

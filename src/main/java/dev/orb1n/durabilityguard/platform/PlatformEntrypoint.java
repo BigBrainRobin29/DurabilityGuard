@@ -1,9 +1,9 @@
-package dev.bigbrainrobin29.durabilityguard.platform;
+package dev.orb1n.durabilityguard.platform;
 
-import dev.bigbrainrobin29.durabilityguard.DurabilityGuard;
+import dev.orb1n.durabilityguard.DurabilityGuard;
 
 //? if fabric {
-import dev.bigbrainrobin29.durabilityguard.DurabilityGuardConfig;
+import dev.orb1n.durabilityguard.DurabilityGuardConfig;
 import net.fabricmc.api.ClientModInitializer;
 //? if < 26.1
 //import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
@@ -39,7 +39,7 @@ public class PlatformEntrypoint implements ClientModInitializer {
     }
 }
 //?} else {
-/*import dev.bigbrainrobin29.durabilityguard.DurabilityGuardConfig;
+/*import dev.orb1n.durabilityguard.DurabilityGuardConfig;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.Commands;

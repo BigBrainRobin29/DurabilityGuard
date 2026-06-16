@@ -1,4 +1,4 @@
-package dev.bigbrainrobin29.durabilityguard;
+package dev.orb1n.durabilityguard;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;

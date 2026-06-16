@@ -17,10 +17,10 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "dev.bigbrainrobin29.durabilityguard.platform.PlatformEntrypoint"
+      "dev.orb1n.durabilityguard.platform.PlatformEntrypoint"
     ],
     "modmenu": [
-      "dev.bigbrainrobin29.durabilityguard.ModMenuIntegration"
+      "dev.orb1n.durabilityguard.ModMenuIntegration"
     ]
   },
   "depends": {

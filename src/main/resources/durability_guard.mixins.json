@@ -1,5 +1,5 @@
 {
-  "package": "dev.bigbrainrobin29.durabilityguard.mixin",
+  "package": "dev.orb1n.durabilityguard.mixin",
   "required": true,
   "minVersion": "0.8",
   "injectors": {

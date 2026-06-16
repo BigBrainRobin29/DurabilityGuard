@@ -22,12 +22,12 @@ modstitch {
         modVersion = "2.5.1+${stonecutter.current.project}"
         modDescription = "Stops you from mining if your tool has low durability."
         modLicense = "CC BY-NC-SA 4.0"
-        modGroup = "dev.bigbrainrobin29"
-        modAuthor = "BigBrainRobin29"
+        modGroup = "dev.orb1n"
+        modAuthor = "orb1n"
 
         replacementProperties.put("mod_modrinth", "https://modrinth.com/mod/durability-guard")
-        replacementProperties.put("mod_sources", "https://github.com/BigBrainRobin29/DurabilityGuard")
-        replacementProperties.put("mod_issues", "https://github.com/BigBrainRobin29/DurabilityGuard/issues")
+        replacementProperties.put("mod_sources", "https://github.com/orb1n/DurabilityGuard")
+        replacementProperties.put("mod_issues", "https://github.com/orb1n/DurabilityGuard/issues")
         replacementProperties.put("minecraft", property("deps.minecraft.constraint") as String)
     }
 

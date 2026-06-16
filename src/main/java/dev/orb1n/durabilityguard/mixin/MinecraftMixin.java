@@ -1,6 +1,6 @@
-package dev.bigbrainrobin29.durabilityguard.mixin;
+package dev.orb1n.durabilityguard.mixin;
 
-import dev.bigbrainrobin29.durabilityguard.DurabilityGuardConfig;
+import dev.orb1n.durabilityguard.DurabilityGuardConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;

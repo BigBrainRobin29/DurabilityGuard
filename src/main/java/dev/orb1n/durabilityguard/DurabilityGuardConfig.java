@@ -1,4 +1,4 @@
-package dev.bigbrainrobin29.durabilityguard;
+package dev.orb1n.durabilityguard;
 
 import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.*;
